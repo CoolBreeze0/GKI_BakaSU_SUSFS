@@ -27,7 +27,7 @@ on:
     inputs:
       # ==================== 发布配置 ====================
       release_type:
-        description: "Release type"
+        description: "发布类型"
         type: choice
         options:
           - Actions
@@ -38,24 +38,24 @@ on:
       # ==================== KernelSU 配置 ====================
       # KernelSU 变体固定为 BakaSU
       kernelsu_branch:
-        description: "BakaSU branch (main/dev/custom branch; leave blank to use main)"
+        description: "BakaSU 分支（main/dev/自定义分支；留空则使用 main）"
         type: string
         default: "main"
         required: false
 
       # ==================== 可选配置 ====================
       version:
-        description: "Custom version name (optional)"
+        description: "自定义版本名称（可选）"
         type: string
         default: ""
         required: false
       build_time:
-        description: "Custom build time (optional; enter N or leave blank to use the current UTC time)"
+        description: "自定义构建时间（可选；输入 N 或留空则使用当前 UTC 时间）"
         type: string
         default: "Sun Dec 01 08:10:00 UTC 2024"
         required: false
       droidspaces:
-        description: "Droidspaces container support (5.10-6.6: slot patch options; 6.12+: on/off)"
+        description: "Droidspaces 容器支持（5.10-6.6：slot 补丁选项；6.12+：on/off）"
         type: choice
         options:
           - "off"
@@ -64,73 +64,73 @@ on:
           - "345"
         default: "off"
       droidspaces_ntsync:
-        description: "Enable NTSync support for Droidspaces containers (requires Droidspaces to be enabled)"
+        description: "为 Droidspaces 容器启用 NTSync 支持（需先启用 Droidspaces）"
         type: boolean
         default: false
       build_bypass:
-        description: "Build both standard and Bypass kernels"
+        description: "同时构建标准内核和 Bypass 内核"
         type: boolean
         default: false
       disable_werror:
-        description: "Disable CONFIG_WERROR (-Werror) so compiler warnings do not fail the build"
+        description: "禁用 CONFIG_WERROR（-Werror），使编译器警告不会导致构建失败"
         type: boolean
         default: false
 
       # ==================== 功能开关 ====================
       clean_build:
-        description: "Clean build (without KernelSU, SUSFS, or optional patches)"
+        description: "清洁构建（不集成 KernelSU、SUSFS 或可选补丁）"
         type: boolean
         default: false
       disable_bakasu:
-        description: "Disable BakaSU (SUSFS is disabled automatically; other optional features still apply)"
+        description: "禁用 BakaSU（SUSFS 会自动禁用；其他可选功能仍然生效）"
         type: boolean
         default: false
 
       use_zram:
-        description: "Enable enhanced ZRAM algorithms"
+        description: "启用增强 ZRAM 算法"
         type: boolean
         default: false
       use_bbg:
-        description: "Enable the BBG anti-brick patch"
+        description: "启用 BBG 防变砖补丁"
         type: boolean
         default: false
       use_rekernel:
-        description: "Enable Re-Kernel drivers"
+        description: "启用 Re-Kernel 驱动"
         type: boolean
         default: false
       use_nomount:
-        description: "Enable NoMount mount support (requires the companion module)"
+        description: "启用 NoMount 挂载支持（需要配套模块）"
         type: boolean
         default: false
       apply_custom_patches:
-        description: "Apply custom patches in numeric filename order"
+        description: "按数字文件名顺序应用自定义补丁"
         type: boolean
         default: false
       custom_patch_selection:
-        description: "Allowed values example: all / 1,2 / 001,14,51-400,1919-810"
+        description: "允许值示例：all / 1,2 / 001,14,51-400,1919-810"
         type: string
         default: "all"
         required: false
       apply_selected_patches:
-        description: "true: only apply selected patches; false: skip selected patches"
+        description: "true：仅应用选中的补丁；false：跳过选中的补丁"
         type: boolean
         default: true
       skip_failed_custom_patches:
-        description: "Skip custom patches that fail to apply and continue building"
+        description: "跳过应用失败的自定义补丁并继续构建"
         type: boolean
         default: false
       cancel_susfs:
-        description: "Disable SUSFS"
+        description: "禁用 SUSFS"
         type: boolean
         default: false
       supp_op:
-        description: "Enable OnePlus 8E support"
+        description: "启用一加 8E 支持"
         type: boolean
         default: false
 
       # ==================== 构建版本选择 ====================
       build_target:
-        description: "Choose a build target: select one KMI per run, or build all"
+        description: "选择构建目标：每次运行选择一个 KMI，或构建全部"
         type: choice
         options:
           - all
@@ -144,16 +144,16 @@ on:
           - android17-6.18
         default: all
       build_kernel_version:
-        description: "Build using the kernel version and selected KMI (takes precedence over the version selection above)"
+        description: "使用内核版本和所选 KMI 进行构建（优先于上面的版本选择）"
         type: boolean
         default: false
       kernel_version_filter:
-        description: "Kernel version, e.g., 6.6.66 or 6.6.X (X is case-insensitive; a trailing X builds all subversions in that kernel series)"
+        description: "内核版本，例如 6.6.66 或 6.6.X（X 不区分大小写；末尾 X 会构建该系列的所有子版本）"
         type: string
         default: ""
         required: false
       kernel_android_version:
-        description: "KMI for 5.10/5.15; auto picks the KMI that contains the requested version (6.1+ maps automatically)"
+        description: "5.10/5.15 的 KMI；auto 会选择包含所请求版本的 KMI（6.1+ 自动映射）"
         type: choice
         options:
           - auto
@@ -164,7 +164,7 @@ on:
 
       # ==================== Bot-Push 选项 ====================
       change_log:
-        description: "Change log (optional; multiple lines supported)"
+        description: "更新日志（可选；支持多行）"
         type: string
         default: ""
         required: false
